@@ -15,7 +15,7 @@ export default function PrinterStatus({ printers }) {
           </div>
           <div>
             <h3 className="font-bold text-slate-900 text-base tracking-tight">Printers</h3>
-            <p className="text-xs text-slate-500">Connected devices & live status.</p>
+            <p className="text-xs text-slate-500">Connected devices &amp; live status.</p>
           </div>
         </div>
       </header>
@@ -29,9 +29,17 @@ export default function PrinterStatus({ printers }) {
   );
 }
 
+function getIconWrapperClass({ isPrinting, isOnline }) {
+  const base = "w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 relative";
+  if (isPrinting) return `${base} bg-teal-100 text-teal-700`;
+  if (isOnline) return `${base} bg-white border border-slate-200 text-slate-600`;
+  return `${base} bg-slate-100 text-slate-400`;
+}
+
 function PrinterRow({ printer }) {
   const isOnline = printer.status === "online";
   const isPrinting = Boolean(printer.activeJob);
+  const iconWrapperClass = getIconWrapperClass({ isPrinting, isOnline });
 
   return (
     <li
@@ -43,15 +51,7 @@ function PrinterRow({ printer }) {
       data-testid={`printer-row-${printer.id}`}
     >
       <div className="flex items-center gap-3">
-        <div
-          className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 relative ${
-            isPrinting
-              ? "bg-teal-100 text-teal-700"
-              : isOnline
-              ? "bg-white border border-slate-200 text-slate-600"
-              : "bg-slate-100 text-slate-400"
-          }`}
-        >
+        <div className={iconWrapperClass}>
           {isOnline ? <Printer className="w-4 h-4" /> : <PowerOff className="w-4 h-4" />}
           {isPrinting && (
             <motion.div

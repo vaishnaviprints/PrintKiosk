@@ -32,9 +32,9 @@ export default function WelcomeStep() {
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
         className="grid grid-cols-2 gap-3 mb-8"
       >
-        {highlights.map((h, i) => (
+        {highlights.map((h) => (
           <motion.div
-            key={i}
+            key={h.label}
             variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
             className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100"
           >

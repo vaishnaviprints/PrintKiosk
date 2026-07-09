@@ -1,31 +1,65 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 
+// Each log entry has a stable `id` so React keys are stable across renders.
 const STEPS_LOG = [
-  { tone: "info", text: "▶  Preparing installation…" },
-  { tone: "info", text: "▶  Creating install directory: C:\\Program Files\\Flux Technologies\\PrintKiosk" },
-  { tone: "info", text: "▶  Extracting PrintKiosk Core Engine…" },
-  { tone: "done", text: "✓  Core Engine extracted (42.8 MB)" },
-  { tone: "info", text: "▶  Extracting Auto-Update Service…" },
-  { tone: "done", text: "✓  Auto-Update Service ready" },
-  { tone: "info", text: "▶  Registering Windows Background Service (PrintKioskAgent)…" },
-  { tone: "done", text: "✓  Service registered · start type: auto" },
-  { tone: "info", text: "▶  Installing Ghostscript PDF engine…" },
-  { tone: "info", text: "▶  Installing SumatraPDF silent print module…" },
-  { tone: "done", text: "✓  PDF pipeline configured" },
-  { tone: "info", text: "▶  Installing AES-GCM decryption libraries…" },
-  { tone: "done", text: "✓  Cryptography module hardened" },
-  { tone: "info", text: "▶  Provisioning system tray hook…" },
-  { tone: "done", text: "✓  Tray hook installed" },
-  { tone: "info", text: "▶  Writing config: config\\agent.yaml" },
-  { tone: "info", text: "▶  Registering firewall rules for polling API…" },
-  { tone: "done", text: "✓  Firewall rules added (outbound 443)" },
-  { tone: "info", text: "▶  Creating Start Menu shortcuts…" },
-  { tone: "warn", text: "•  Skipping desktop shortcut (deselected)" },
-  { tone: "info", text: "▶  Verifying installation integrity…" },
-  { tone: "done", text: "✓  SHA-256 verified for all installed modules" },
-  { tone: "done", text: "✓  Installation completed successfully." },
+  { id: "prep", tone: "info", text: "▶  Preparing installation…" },
+  { id: "mkdir", tone: "info", text: "▶  Creating install directory: C:\\Program Files\\Flux Technologies\\PrintKiosk" },
+  { id: "core-x", tone: "info", text: "▶  Extracting PrintKiosk Core Engine…" },
+  { id: "core-done", tone: "done", text: "✓  Core Engine extracted (42.8 MB)" },
+  { id: "upd-x", tone: "info", text: "▶  Extracting Auto-Update Service…" },
+  { id: "upd-done", tone: "done", text: "✓  Auto-Update Service ready" },
+  { id: "svc-reg", tone: "info", text: "▶  Registering Windows Background Service (PrintKioskAgent)…" },
+  { id: "svc-done", tone: "done", text: "✓  Service registered · start type: auto" },
+  { id: "gs-x", tone: "info", text: "▶  Installing Ghostscript PDF engine…" },
+  { id: "sumatra-x", tone: "info", text: "▶  Installing SumatraPDF silent print module…" },
+  { id: "pdf-done", tone: "done", text: "✓  PDF pipeline configured" },
+  { id: "aes-x", tone: "info", text: "▶  Installing AES-GCM decryption libraries…" },
+  { id: "aes-done", tone: "done", text: "✓  Cryptography module hardened" },
+  { id: "tray-x", tone: "info", text: "▶  Provisioning system tray hook…" },
+  { id: "tray-done", tone: "done", text: "✓  Tray hook installed" },
+  { id: "cfg-w", tone: "info", text: "▶  Writing config: config\\agent.yaml" },
+  { id: "fw-x", tone: "info", text: "▶  Registering firewall rules for polling API…" },
+  { id: "fw-done", tone: "done", text: "✓  Firewall rules added (outbound 443)" },
+  { id: "sm-x", tone: "info", text: "▶  Creating Start Menu shortcuts…" },
+  { id: "desk-skip", tone: "warn", text: "•  Skipping desktop shortcut (deselected)" },
+  { id: "verify-x", tone: "info", text: "▶  Verifying installation integrity…" },
+  { id: "verify-done", tone: "done", text: "✓  SHA-256 verified for all installed modules" },
+  { id: "final", tone: "done", text: "✓  Installation completed successfully." },
 ];
+
+const TONE_STYLES = {
+  done: "text-emerald-400",
+  warn: "text-amber-400",
+  info: "text-slate-300",
+};
+
+function LogLine({ line }) {
+  return <div className={TONE_STYLES[line.tone] || TONE_STYLES.info}>{line.text}</div>;
+}
+
+function InstallLog({ lines, endRef }) {
+  return (
+    <div className="mt-6 flex-1 rounded-xl bg-[#0b1220] border border-slate-800 overflow-hidden flex flex-col shadow-lg">
+      <div className="px-4 py-2 border-b border-slate-800 flex items-center gap-2 flex-shrink-0">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
+          <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
+          <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
+        </div>
+        <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold ml-2">
+          install.log
+        </span>
+      </div>
+      <div className="flex-1 overflow-y-auto p-4 font-mono text-xs leading-relaxed" data-testid="install-log">
+        {lines.map((line) => (
+          <LogLine key={line.id} line={line} />
+        ))}
+        <div ref={endRef} />
+      </div>
+    </div>
+  );
+}
 
 export default function ProgressStep({ progress, setProgress, onComplete }) {
   const [visibleLogs, setVisibleLogs] = useState([]);
@@ -88,36 +122,7 @@ export default function ProgressStep({ progress, setProgress, onComplete }) {
         </div>
       </div>
 
-      {/* Terminal log */}
-      <div className="mt-6 flex-1 rounded-xl bg-[#0b1220] border border-slate-800 overflow-hidden flex flex-col shadow-lg">
-        <div className="px-4 py-2 border-b border-slate-800 flex items-center gap-2 flex-shrink-0">
-          <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-            <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-            <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-          </div>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold ml-2">
-            install.log
-          </span>
-        </div>
-        <div className="flex-1 overflow-y-auto p-4 font-mono text-xs leading-relaxed" data-testid="install-log">
-          {visibleLogs.map((line, idx) => (
-            <div
-              key={idx}
-              className={
-                line.tone === "done"
-                  ? "text-emerald-400"
-                  : line.tone === "warn"
-                  ? "text-amber-400"
-                  : "text-slate-300"
-              }
-            >
-              {line.text}
-            </div>
-          ))}
-          <div ref={logEndRef} />
-        </div>
-      </div>
+      <InstallLog lines={visibleLogs} endRef={logEndRef} />
     </div>
   );
 }

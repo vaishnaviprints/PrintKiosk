@@ -105,24 +105,30 @@ export default function PrintJobCard({ job }) {
 
       {/* Progress area */}
       <div className="mt-4">
-        {isPrinting ? (
-          <PrintingProgress job={job} bar={meta.bar} />
-        ) : job.status === "queued" ? (
-          <div className="flex items-center gap-3 text-xs text-slate-500">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" />
-              <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" style={{ animationDelay: "150ms" }} />
-              <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" style={{ animationDelay: "300ms" }} />
-            </span>
-            <span>Waiting for printer availability…</span>
-            <span className="ml-auto font-mono text-[10px] text-slate-400">
-              {job.totalSheets} sheets pending
-            </span>
-          </div>
-        ) : (
-          <ProgressBar percent={job.progress} bar={meta.bar} />
-        )}
+        <JobStatusBody job={job} bar={meta.bar} />
       </div>
+    </div>
+  );
+}
+
+function JobStatusBody({ job, bar }) {
+  if (job.status === "printing") return <PrintingProgress job={job} bar={bar} />;
+  if (job.status === "queued") return <QueuedIndicator totalSheets={job.totalSheets} />;
+  return <ProgressBar percent={job.progress} bar={bar} />;
+}
+
+function QueuedIndicator({ totalSheets }) {
+  return (
+    <div className="flex items-center gap-3 text-xs text-slate-500">
+      <span className="inline-flex items-center gap-1.5">
+        <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" />
+        <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" style={{ animationDelay: "150ms" }} />
+        <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" style={{ animationDelay: "300ms" }} />
+      </span>
+      <span>Waiting for printer availability…</span>
+      <span className="ml-auto font-mono text-[10px] text-slate-400">
+        {totalSheets} sheets pending
+      </span>
     </div>
   );
 }

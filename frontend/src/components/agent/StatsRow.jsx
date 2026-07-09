@@ -87,27 +87,38 @@ function StatCard({ label, value, icon, accent, trend, big, testId }) {
 
 function AnimatedCounter({ value, className }) {
   const numeric = typeof value === "number" ? value : parseInt(String(value), 10);
-  const [display, setDisplay] = useState(numeric || 0);
+  const [display, setDisplay] = useState(Number.isFinite(numeric) ? numeric : 0);
 
   useEffect(() => {
-    if (typeof value !== "number") return;
-    if (value === display) return;
-    const from = display;
-    const to = value;
-    const diff = to - from;
-    const steps = Math.min(24, Math.max(6, Math.abs(diff)));
-    let i = 0;
-    const t = setInterval(() => {
-      i += 1;
-      const next = Math.round(from + (diff * i) / steps);
-      setDisplay(next);
-      if (i >= steps) {
-        setDisplay(to);
-        clearInterval(t);
-      }
-    }, 24);
-    return () => clearInterval(t);
-  }, [value, display]);
+    if (typeof value !== "number") return undefined;
+    let cancelled = false;
+    let stepTimer;
+
+    // Use functional setState so we don't need `display` in deps.
+    setDisplay((from) => {
+      const diff = value - from;
+      if (diff === 0) return from;
+      const steps = Math.min(24, Math.max(6, Math.abs(diff)));
+      let i = 0;
+      stepTimer = setInterval(() => {
+        i += 1;
+        if (cancelled) return;
+        setDisplay(() => {
+          if (i >= steps) {
+            clearInterval(stepTimer);
+            return value;
+          }
+          return Math.round(from + (diff * i) / steps);
+        });
+      }, 24);
+      return from;
+    });
+
+    return () => {
+      cancelled = true;
+      if (stepTimer) clearInterval(stepTimer);
+    };
+  }, [value]);
 
   return <div className={className}>{typeof value === "number" ? display.toLocaleString() : value}</div>;
 }

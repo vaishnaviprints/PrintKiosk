@@ -16,8 +16,8 @@ export default function SettingsModal({ onClose }) {
       await navigator.clipboard.writeText(agentKey);
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-    } catch (_e) {
-      /* ignore clipboard errors */
+    } catch (error) {
+      console.error("Failed to copy agent key to clipboard:", error);
     }
   };
 
