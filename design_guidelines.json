@@ -1,0 +1,181 @@
+{
+  "theme_strategy": "light-mode-only",
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Make creative, distinctive frontends that surprise and delight.",
+    "Do NOT use dark colors as gradients. Stick to a clean, crisp light theme with soft teal/blue accents.",
+    "Do NOT make generic centered layouts. Use asymmetrical and optical alignments.",
+    "Create depth through layered design elements with z-index hierarchy and subtle ambient shadows.",
+    "Do NOT apply universal transitions (e.g., transition: all). Add specific transitions for interactive elements.",
+    "Do NOT center align the app container in App.css.",
+    "Use modern pill-shaped or sharp rounded buttons with interaction animations.",
+    "Never use AI assistant emoji characters.",
+    "Every interaction needs micro-animations: hover states, file incoming entry animations, counter increments.",
+    "Use 2-3x more spacing. Ensure containers with borders have adequate internal padding.",
+    "Add 'data-testid' to all interactive elements.",
+    "App must look like a standalone desktop app window (Electron style), so frame the main UI inside an outer div that resembles a window frame with a fake title bar, minimize/maximize/close buttons."
+  ],
+  "typography": {
+    "headings": {
+      "family": "Manrope",
+      "strategy": "Expressive, slightly tight letter spacing, high contrast.",
+      "scales": {
+        "h1": "text-4xl sm:text-5xl tracking-tight font-extrabold",
+        "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+        "h3": "text-xl sm:text-2xl font-semibold",
+        "h4": "text-lg font-semibold"
+      }
+    },
+    "body": {
+      "family": "Inter",
+      "strategy": "Clean, highly readable, standard letter spacing.",
+      "scales": {
+        "base": "text-base leading-relaxed",
+        "sm": "text-sm leading-normal",
+        "xs": "text-xs tracking-wider uppercase font-semibold"
+      }
+    }
+  },
+  "colors": {
+    "strategy": "Organic & Earthy / Trust - tailored for a clean professional utility app.",
+    "background": {
+      "app": "bg-slate-50",
+      "surface": "bg-white",
+      "surface_hover": "hover:bg-slate-100",
+      "surface_active": "active:bg-slate-200"
+    },
+    "brand": {
+      "primary": "bg-teal-600 text-white",
+      "primary_hover": "hover:bg-teal-700",
+      "secondary": "bg-slate-800 text-white",
+      "accent": "text-teal-600"
+    },
+    "text": {
+      "primary": "text-slate-900",
+      "secondary": "text-slate-500",
+      "muted": "text-slate-400"
+    },
+    "status": {
+      "success": "text-emerald-600 bg-emerald-50 border-emerald-200",
+      "warning": "text-amber-600 bg-amber-50 border-amber-200",
+      "error": "text-red-600 bg-red-50 border-red-200",
+      "info": "text-blue-600 bg-blue-50 border-blue-200"
+    },
+    "borders": {
+      "default": "border-slate-200",
+      "focus": "focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "sm": "shadow-sm",
+      "md": "shadow-md shadow-slate-200/50",
+      "lg": "shadow-xl shadow-slate-200/50",
+      "ambient": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+    },
+    "radius": {
+      "sm": "rounded-sm",
+      "md": "rounded-md",
+      "lg": "rounded-xl",
+      "full": "rounded-full"
+    },
+    "borders": {
+      "subtle": "border border-slate-200/60"
+    }
+  },
+  "grids_and_spacing": {
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-4 gap-6",
+    "bento_spacing": "p-6 sm:p-8",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+  },
+  "animations": {
+    "library": "framer-motion",
+    "page_transition": {
+      "initial": { "opacity": 0, "x": 20 },
+      "animate": { "opacity": 1, "x": 0 },
+      "exit": { "opacity": 0, "x": -20 },
+      "transition": { "duration": 0.3, "ease": "easeInOut" }
+    },
+    "list_item_entry": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "transition": { "staggerChildren": 0.1 }
+    },
+    "shimmer": "animate-pulse bg-slate-200",
+    "printer_printing": "animate-bounce",
+    "progress_bar": "transition-all duration-500 ease-out"
+  },
+  "layouts": {
+    "desktop_shell": {
+      "description": "A wrapper container that simulates a desktop OS window (Electron frame) to hold either the Installer or Main Agent.",
+      "styles": "w-full max-w-5xl mx-auto my-10 bg-white rounded-xl shadow-2xl overflow-hidden border border-slate-300 flex flex-col",
+      "title_bar": "h-10 bg-slate-100 border-b border-slate-200 flex items-center px-4 justify-between select-none cursor-default",
+      "window_controls": "flex space-x-2 (red, yellow, green circles)"
+    },
+    "installer_wizard": {
+      "size": "w-[800px] h-[600px] mx-auto",
+      "layout": "flex flex-col h-full bg-slate-50",
+      "body": "flex-1 flex overflow-hidden",
+      "left_sidebar": "w-1/3 bg-slate-900 p-8 flex flex-col justify-between text-white bg-cover bg-center relative",
+      "right_content": "w-2/3 p-10 overflow-y-auto bg-white flex flex-col relative",
+      "footer": "h-20 border-t border-slate-200 bg-slate-50 flex items-center justify-between px-10",
+      "steps": [
+        "Welcome",
+        "License (Terms & Conditions - Flux Technologies)",
+        "Components (Checkboxes for features)",
+        "Install Location",
+        "Progress (Animated bar and rolling logs)",
+        "Complete"
+      ]
+    },
+    "agent_main_window": {
+      "size": "w-full min-h-[800px]",
+      "layout": "flex flex-col bg-slate-50",
+      "header": "h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shadow-sm z-10",
+      "main_grid": "flex-1 p-8 grid grid-cols-12 gap-8",
+      "left_column": "col-span-8 flex flex-col gap-8",
+      "right_column": "col-span-4 flex flex-col gap-8",
+      "components": {
+        "stats_row": "grid grid-cols-4 gap-4 w-full",
+        "live_queue": "bg-white rounded-xl border border-slate-200 p-6 flex-1 shadow-sm flex flex-col gap-4",
+        "printer_status": "bg-white rounded-xl border border-slate-200 p-6 shadow-sm",
+        "recent_jobs": "bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex-1"
+      }
+    }
+  },
+  "components": {
+    "stats_card": "bg-white border border-slate-100 rounded-xl p-5 shadow-sm flex flex-col gap-2 hover:shadow-md transition-shadow",
+    "print_job_card": "flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-lg group hover:bg-white hover:border-teal-200 transition-colors",
+    "status_pill": "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5",
+    "checkbox_row": "flex items-start space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200 cursor-pointer",
+    "progress_container": "w-full bg-slate-100 rounded-full h-2.5 overflow-hidden",
+    "progress_fill": "bg-teal-600 h-2.5 rounded-full"
+  },
+  "image_urls": {
+    "installer_sidebar_bg": {
+      "url": "https://images.unsplash.com/photo-1604147706283-d7119b5b822c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMHNvZnQlMjBsaWdodCUyMHRleHR1cmUlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4MzU3OTIwOHww&ixlib=rb-4.1.0&q=85",
+      "description": "A clean soft plaster texture for the installer left sidebar background"
+    },
+    "flux_logo_placeholder": {
+      "url": "https://images.unsplash.com/photo-1776870467525-fe80f919d6ae?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxnZW9tZXRyaWMlMjB0ZWNoJTIwbG9nbyUyMG1pbmltYWx8ZW58MHx8fHwxNzgzMDA0OTMzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Minimalist geometric tech logo used as a placeholder for Flux Technologies"
+    }
+  },
+  "specific_instructions": {
+    "installer_window": [
+      "Must have a 'Powered by Flux Technologies' logo mark prominently at the bottom right of all steps.",
+      "The layout must have a fixed height (e.g., 600px) and width (e.g., 800px) centered in the viewport, resembling a setup.exe wizard.",
+      "Animate the transition between steps using framer-motion AnimatePresence (slide left/right).",
+      "In the Progress step, show a mock terminal/log area with auto-scrolling lines simulating installation steps.",
+      "The Terms & Conditions step must have a scrollable area and a disabled 'Next' button until the 'I accept' checkbox is clicked."
+    ],
+    "agent_main_window": [
+      "Implement animated counters for 'Papers Printed Today'.",
+      "Live Print Queue should have Framer Motion `<motion.div layout>` so cards smoothly shuffle down as new ones arrive.",
+      "Use explicit lucide-react icons for print statuses (e.g., FileDown for downloading, Unlock for decrypting, Printer for printing, CheckCircle for completed).",
+      "Add a visual 'Sheet X of Y' counter that increments dynamically when a job is in the 'printing' state.",
+      "Header must show connection status with a pulsing green dot.",
+      "Provide mock data to pre-fill the queue and trigger dynamic status changes automatically via `useEffect` intervals to show off the animations."
+    ]
+  },
+  "icons": "lucide-react"
+}
